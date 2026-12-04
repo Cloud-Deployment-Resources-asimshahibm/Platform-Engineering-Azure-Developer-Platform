@@ -1,0 +1,59 @@
+# platform-workflows/.github/workflows/build-sign.yml (reusable). Pin all actions by SHA in real use.
+name: build-sign
+on:
+  workflow_call:
+    inputs:
+      image-name: { type: string, required: true }
+    outputs:
+      digest:
+        value: ${{ jobs.build.outputs.digest }}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: build
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    env:
+      IMAGE: ${{ vars.REGISTRY }}/${{ inputs.image-name }}
+    steps:
+      - uses: actions/checkout@<sha>
+      - uses: azure/login@<sha>                               # v2+
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: az acr login --name "${{ vars.ACR_NAME }}"
+      - name: Build (not pushed yet)
+        run: docker build --pull -t "$IMAGE:${{ github.sha }}" .
+      - name: Scan before push (fail on fixable CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@<sha>
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Push and capture digest
+        id: push
+        run: |
+          docker push "$IMAGE:${{ github.sha }}"
+          echo "digest=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE:${{ github.sha }}" | cut -d@ -f2)" >> "$GITHUB_OUTPUT"
+      - uses: anchore/sbom-action@<sha>
+        with: { image: "${{ env.IMAGE }}:${{ github.sha }}", format: spdx-json, output-file: sbom.spdx.json }
+      - uses: sigstore/cosign-installer@<sha>
+      - name: Sign and attest SBOM (keyless)
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          cosign sign --yes "$IMAGE@$DIGEST"
+          cosign attest --yes --type spdxjson --predicate sbom.spdx.json "$IMAGE@$DIGEST"
+      - uses: actions/attest-build-provenance@<sha>
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true

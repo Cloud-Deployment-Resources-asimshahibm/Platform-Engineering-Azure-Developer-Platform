@@ -1,0 +1,27 @@
+# .github/workflows/ci.yml in a service repository — calls the platform's versioned reusable workflows.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  gates:
+    uses: Cloud-Deployment-Resources-asimshahibm/platform-workflows/.github/workflows/ci.yml@v3          # tests, CodeQL, SonarQube, Snyk, gitleaks, Checkov, Trivy config, zizmor
+    secrets: inherit
+    permissions:
+      contents: read
+      security-events: write
+      pull-requests: write
+  build:
+    if: github.event_name == 'push'
+    needs: gates
+    uses: Cloud-Deployment-Resources-asimshahibm/platform-workflows/.github/workflows/build-sign.yml@v3
+    with:
+      image-name: ${{ github.event.repository.name }}
+    permissions:
+      contents: read
+      id-token: write          # OIDC to Azure + keyless signing
+      attestations: write
+      packages: write

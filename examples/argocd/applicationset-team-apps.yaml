@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: team-apps
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - matrix:
+        generators:
+          - clusters:
+              selector:
+                matchLabels: { platform/env: prod }
+          - git:
+              repoURL: https://github.com/Cloud-Deployment-Resources-asimshahibm/gitops-apps.git
+              revision: main
+              directories:
+                - path: "apps/*/*/prod"
+  template:
+    metadata:
+      name: "{{index .path.segments 1}}-{{index .path.segments 2}}-{{.name}}"
+    spec:
+      project: "{{index .path.segments 1}}"          # AppProject per team restricts destinations and kinds
+      source:
+        repoURL: https://github.com/Cloud-Deployment-Resources-asimshahibm/gitops-apps.git
+        targetRevision: main
+        path: "{{.path.path}}"
+      destination:
+        server: "{{.server}}"
+        namespace: "{{index .path.segments 1}}-prod"
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }
+        syncOptions: [CreateNamespace=false, ServerSideApply=true]

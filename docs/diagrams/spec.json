@@ -1,0 +1,1201 @@
+{
+ "lanes": {
+  "dev": {
+   "label": "Developer",
+   "color": "#0f766e",
+   "icon": "users.png"
+  },
+  "portal": {
+   "label": "Self-service portal",
+   "color": "#36BAA2",
+   "icon": "si-backstage.svg"
+  },
+  "git": {
+   "label": "GitHub",
+   "color": "#334155",
+   "icon": "si-github.svg"
+  },
+  "ci": {
+   "label": "CI/CD pipeline",
+   "color": "#2563eb",
+   "icon": "si-githubactions.svg"
+  },
+  "sec": {
+   "label": "Security",
+   "color": "#dc2626",
+   "icon": "lu-shield-check.svg"
+  },
+  "appr": {
+   "label": "Approvers",
+   "color": "#7c3aed",
+   "icon": "lu-user-check.svg"
+  },
+  "itsm": {
+   "label": "ServiceNow / ITSM",
+   "color": "#0f766e",
+   "icon": "lu-ticket.svg"
+  },
+  "ops": {
+   "label": "SRE / Operations",
+   "color": "#d97706",
+   "icon": "si-pagerduty.svg"
+  },
+  "tf": {
+   "label": "HCP Terraform",
+   "color": "#7c3aed",
+   "icon": "si-terraform.svg"
+  },
+  "k8s": {
+   "label": "Kubernetes (GitOps)",
+   "color": "#326CE5",
+   "icon": "si-kubernetes.svg"
+  },
+  "cloud": {
+   "label": "Azure cloud",
+   "color": "#0369a1",
+   "icon": "az-management-groups.png"
+  },
+  "idp": {
+   "label": "Microsoft Entra ID",
+   "color": "#0078d4",
+   "icon": "az-entra.png"
+  }
+ },
+ "diagrams": [
+  {
+   "kind": "layers",
+   "name": "dp-architecture",
+   "title": "Azure Developer Platform — enterprise reference architecture",
+   "subtitle": "Internal Developer Platform on Microsoft Azure · five planes · golden paths through a self-service portal · security and audit built into every plane",
+   "bands": [
+    {
+     "title": "Developer control plane",
+     "note": "where developers work",
+     "color": "#0f766e",
+     "bg": "#f0fdfa",
+     "cols": 7,
+     "cards": [
+      {
+       "icon": "si-backstage.svg",
+       "title": "Backstage portal",
+       "detail": "catalog · templates · docs"
+      },
+      {
+       "icon": "si-github.svg",
+       "title": "GitHub Enterprise",
+       "detail": "EMU · rulesets · GHAS"
+      },
+      {
+       "icon": "si-jira.svg",
+       "title": "Jira",
+       "detail": "planning · backlog"
+      },
+      {
+       "icon": "si-confluence.svg",
+       "title": "Confluence",
+       "detail": "design · ADRs"
+      },
+      {
+       "icon": "lu-code.svg",
+       "title": "IDE + Copilot",
+       "detail": "VS Code / JetBrains"
+      },
+      {
+       "icon": "saas-slack.png",
+       "title": "Slack / Teams",
+       "detail": "ChatOps · notifications"
+      },
+      {
+       "icon": "users.png",
+       "title": "Product teams",
+       "detail": "stream-aligned"
+      }
+     ]
+    },
+    {
+     "title": "Integration & delivery plane",
+     "note": "build · test · scan · package · provision · deploy",
+     "color": "#2563eb",
+     "bg": "#eff6ff",
+     "cols": 7,
+     "cards": [
+      {
+       "icon": "si-githubactions.svg",
+       "title": "GitHub Actions",
+       "detail": "reusable workflows · OIDC"
+      },
+      {
+       "icon": "saas-sonarqube.png",
+       "title": "SonarQube + CodeQL",
+       "detail": "quality · SAST",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-snyk.svg",
+       "title": "Snyk",
+       "detail": "SCA · container · IaC",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-jfrog.svg",
+       "title": "JFrog Artifactory",
+       "detail": "Xray · Curation"
+      },
+      {
+       "icon": "az-container-registries.png",
+       "title": "Azure Container Registry",
+       "detail": "private · scanned"
+      },
+      {
+       "icon": "si-terraform.svg",
+       "title": "HCP Terraform",
+       "detail": "modules · Sentinel/OPA"
+      },
+      {
+       "icon": "argocd.png",
+       "title": "Argo CD + Rollouts",
+       "detail": "GitOps · canary"
+      }
+     ]
+    },
+    {
+     "title": "Resource plane",
+     "note": "where workloads run",
+     "color": "#0369a1",
+     "bg": "#f0f9ff",
+     "cols": 6,
+     "cards": [
+      {
+       "icon": "az-kubernetes-services.png",
+       "title": "Azure Kubernetes Service",
+       "detail": "Node auto-provisioning"
+      },
+      {
+       "icon": "az-database-for-postgresql-servers.png",
+       "title": "Azure Database for PostgreSQL",
+       "detail": "private · CMK · PITR"
+      },
+      {
+       "icon": "az-blob-storage.png",
+       "title": "Azure Blob Storage",
+       "detail": "versioned · replicated"
+      },
+      {
+       "icon": "az-front-doors.png",
+       "title": "Front Door",
+       "detail": "global edge"
+      },
+      {
+       "icon": "az-waf.png",
+       "title": "WAF",
+       "detail": "managed rules · bots"
+      },
+      {
+       "icon": "az-application-gateway.png",
+       "title": "Load balancing",
+       "detail": "App Gateway"
+      }
+     ]
+    },
+    {
+     "title": "Security plane",
+     "note": "identity · secrets · policy · detection · response",
+     "color": "#dc2626",
+     "bg": "#fef2f2",
+     "cols": 7,
+     "cards": [
+      {
+       "icon": "az-entra.png",
+       "title": "Microsoft Entra ID",
+       "detail": "SSO · MFA · JIT"
+      },
+      {
+       "icon": "si-vault.svg",
+       "title": "HashiCorp Vault",
+       "detail": "+ Azure Key Vault"
+      },
+      {
+       "icon": "kyverno.png",
+       "title": "Kyverno + OPA",
+       "detail": "admission · IaC policy",
+       "kind": "guard"
+      },
+      {
+       "icon": "az-defender.png",
+       "title": "Defender for Cloud",
+       "detail": "CSPM · threats",
+       "kind": "detect"
+      },
+      {
+       "icon": "lu-radar.svg",
+       "title": "Wiz",
+       "detail": "CNAPP · vuln · IaC",
+       "kind": "detect"
+      },
+      {
+       "icon": "saas-crowdstrike.png",
+       "title": "CrowdStrike Falcon",
+       "detail": "EDR · workload",
+       "kind": "detect"
+      },
+      {
+       "icon": "az-sentinel.png",
+       "title": "Microsoft Sentinel",
+       "detail": "SIEM · SOAR",
+       "kind": "detect"
+      }
+     ]
+    },
+    {
+     "title": "Observability & operations plane",
+     "note": "telemetry · SLOs · on-call · change · CMDB",
+     "color": "#d97706",
+     "bg": "#fffbeb",
+     "cols": 6,
+     "cards": [
+      {
+       "icon": "si-datadog.svg",
+       "title": "Datadog",
+       "detail": "APM · infra · logs · RUM"
+      },
+      {
+       "icon": "si-opentelemetry.svg",
+       "title": "OpenTelemetry",
+       "detail": "vendor-neutral SDKs"
+      },
+      {
+       "icon": "az-monitor.png",
+       "title": "Azure Monitor (Container insights",
+       "detail": "cloud-native signals"
+      },
+      {
+       "icon": "si-splunk.svg",
+       "title": "Splunk",
+       "detail": "security · long-term logs"
+      },
+      {
+       "icon": "si-pagerduty.svg",
+       "title": "PagerDuty",
+       "detail": "on-call · incidents"
+      },
+      {
+       "icon": "lu-ticket.svg",
+       "title": "ServiceNow",
+       "detail": "change · CMDB · VR"
+      }
+     ]
+    },
+    {
+     "title": "Foundation",
+     "note": "landing zone · network · audit · cost · resilience",
+     "color": "#334155",
+     "bg": "#f8fafc",
+     "cols": 7,
+     "cards": [
+      {
+       "icon": "az-management-groups.png",
+       "title": "Management groups",
+       "detail": "guardrails"
+      },
+      {
+       "icon": "az-virtual-wans.png",
+       "title": "Hub-spoke / Virtual WAN",
+       "detail": "hub-and-spoke"
+      },
+      {
+       "icon": "az-firewall.png",
+       "title": "Egress firewall",
+       "detail": "FQDN allow-lists · IDPS"
+      },
+      {
+       "icon": "az-dns-zones.png",
+       "title": "DNS",
+       "detail": "public + private"
+      },
+      {
+       "icon": "az-log-analytics-workspaces.png",
+       "title": "Central audit logs",
+       "detail": "immutable · 1y + 7y"
+      },
+      {
+       "icon": "az-cost-management-and-billing.png",
+       "title": "FinOps",
+       "detail": "tags · budgets · showback"
+      },
+      {
+       "icon": "az-azure-backup-center.png",
+       "title": "Backup & DR",
+       "detail": "East US 2 pair"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "stages",
+   "name": "dp-sdlc-stages",
+   "title": "Azure Developer Platform — end-to-end SDLC with security at every stage",
+   "subtitle": "Plan → code → PR/CI → build & sign → provision → deploy non-prod → change & release → operate → vulnerability management → learn",
+   "stages": [
+    {
+     "name": "PLAN",
+     "tag": "0",
+     "color": "#0f766e",
+     "cards": [
+      {
+       "icon": "si-jira.svg",
+       "title": "Epic + stories",
+       "detail": "Jira",
+       "kind": "self"
+      },
+      {
+       "icon": "lu-shield-check.svg",
+       "title": "Threat model",
+       "detail": "STRIDE · controls",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-confluence.svg",
+       "title": "ADR / design",
+       "detail": "Confluence",
+       "kind": "self"
+      }
+     ]
+    },
+    {
+     "name": "CODE",
+     "tag": "1",
+     "color": "#0369a1",
+     "cards": [
+      {
+       "icon": "lu-code.svg",
+       "title": "IDE + Copilot",
+       "detail": "Sonar / Snyk in IDE",
+       "kind": "self"
+      },
+      {
+       "icon": "lu-key-round.svg",
+       "title": "Push protection",
+       "detail": "secret scanning",
+       "kind": "guard"
+      }
+     ]
+    },
+    {
+     "name": "PR / CI",
+     "tag": "2",
+     "color": "#1d4ed8",
+     "cards": [
+      {
+       "icon": "si-github.svg",
+       "title": "Rulesets",
+       "detail": "reviews · CODEOWNERS",
+       "kind": "approve"
+      },
+      {
+       "icon": "saas-sonarqube.png",
+       "title": "SAST",
+       "detail": "CodeQL · SonarQube",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-snyk.svg",
+       "title": "SCA + licence",
+       "detail": "Snyk · Dependabot",
+       "kind": "guard"
+      },
+      {
+       "icon": "checkov.png",
+       "title": "IaC + K8s",
+       "detail": "Checkov · Kyverno CLI",
+       "kind": "guard"
+      }
+     ]
+    },
+    {
+     "name": "BUILD",
+     "tag": "3",
+     "color": "#2563eb",
+     "cards": [
+      {
+       "icon": "si-jfrog.svg",
+       "title": "Artifactory",
+       "detail": "dependency firewall",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-trivy.svg",
+       "title": "Image scan",
+       "detail": "before push",
+       "kind": "guard"
+      },
+      {
+       "icon": "lu-file-signature.svg",
+       "title": "SBOM · sign",
+       "detail": "cosign · SLSA",
+       "kind": "auto"
+      },
+      {
+       "icon": "az-container-registries.png",
+       "title": "Registry",
+       "detail": "by digest",
+       "kind": "auto"
+      }
+     ]
+    },
+    {
+     "name": "PROVISION",
+     "tag": "4",
+     "color": "#7c3aed",
+     "cards": [
+      {
+       "icon": "si-terraform.svg",
+       "title": "Plan + cost",
+       "detail": "HCP Terraform",
+       "kind": "auto"
+      },
+      {
+       "icon": "opa.png",
+       "title": "Policy as code",
+       "detail": "Sentinel / OPA",
+       "kind": "guard"
+      },
+      {
+       "icon": "lu-clipboard-check.svg",
+       "title": "Approve + apply",
+       "detail": "prod: 2 people",
+       "kind": "approve"
+      }
+     ]
+    },
+    {
+     "name": "DEPLOY",
+     "tag": "5",
+     "color": "#0891b2",
+     "cards": [
+      {
+       "icon": "argocd.png",
+       "title": "GitOps sync",
+       "detail": "dev · test · staging",
+       "kind": "auto"
+      },
+      {
+       "icon": "kyverno.png",
+       "title": "Admission",
+       "detail": "signature · PSS",
+       "kind": "guard"
+      },
+      {
+       "icon": "zap.png",
+       "title": "DAST / API",
+       "detail": "ZAP · Burp",
+       "kind": "guard"
+      }
+     ]
+    },
+    {
+     "name": "RELEASE",
+     "tag": "6",
+     "color": "#db2777",
+     "cards": [
+      {
+       "icon": "lu-ticket.svg",
+       "title": "ServiceNow change",
+       "detail": "standard / normal",
+       "kind": "approve"
+      },
+      {
+       "icon": "lu-gavel.svg",
+       "title": "Re-verify",
+       "detail": "sig · provenance · CVE",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-argo.svg",
+       "title": "Canary",
+       "detail": "Argo Rollouts + SLOs",
+       "kind": "auto"
+      }
+     ]
+    },
+    {
+     "name": "OPERATE",
+     "tag": "7",
+     "color": "#d97706",
+     "cards": [
+      {
+       "icon": "si-datadog.svg",
+       "title": "Observe + SLOs",
+       "detail": "Datadog · OTel",
+       "kind": "auto"
+      },
+      {
+       "icon": "si-pagerduty.svg",
+       "title": "On-call",
+       "detail": "PagerDuty",
+       "kind": "auto"
+      },
+      {
+       "icon": "saas-crowdstrike.png",
+       "title": "Runtime",
+       "detail": "Falcon · Falco",
+       "kind": "detect"
+      }
+     ]
+    },
+    {
+     "name": "VULN MGMT",
+     "tag": "8",
+     "color": "#dc2626",
+     "cards": [
+      {
+       "icon": "lu-radar.svg",
+       "title": "Wiz + Defender",
+       "detail": "posture · CVEs",
+       "kind": "detect"
+      },
+      {
+       "icon": "lu-ticket.svg",
+       "title": "VR tickets + SLA",
+       "detail": "7 / 30 / 90 days",
+       "kind": "auto"
+      },
+      {
+       "icon": "az-sentinel.png",
+       "title": "SIEM",
+       "detail": "Microsoft Sentinel",
+       "kind": "detect"
+      }
+     ]
+    },
+    {
+     "name": "LEARN",
+     "tag": "9",
+     "color": "#64748b",
+     "cards": [
+      {
+       "icon": "lu-life-buoy.svg",
+       "title": "Post-incident",
+       "detail": "blameless review",
+       "kind": "self"
+      },
+      {
+       "icon": "lu-trending-up.svg",
+       "title": "DORA + DevEx",
+       "detail": "monthly review",
+       "kind": "auto"
+      }
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "title": "Evidence and audit trail",
+     "color": "#0f766e",
+     "bg": "#f0fdfa",
+     "html": "Git history + PR reviews · GitHub audit log · SARIF in code scanning · SBOM + signatures + provenance in the registry · HCP Terraform run logs · Argo CD events · ServiceNow change and VR records · Activity Log · SIEM"
+    }
+   ]
+  },
+  {
+   "kind": "layers",
+   "name": "dp-devsecops-pipeline",
+   "title": "Azure Developer Platform — DevSecOps pipeline and trusted artefact path",
+   "subtitle": "Every change passes the same gates; only signed, scanned images built by the platform workflow reach a cluster",
+   "bands": [
+    {
+     "title": "Pull request gates (block merge)",
+     "color": "#1d4ed8",
+     "bg": "#eff6ff",
+     "cols": 7,
+     "cards": [
+      {
+       "icon": "lu-key-round.svg",
+       "title": "Secrets",
+       "detail": "push protection · gitleaks",
+       "kind": "guard"
+      },
+      {
+       "icon": "lu-search-code.svg",
+       "title": "SAST",
+       "detail": "CodeQL · SonarQube",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-snyk.svg",
+       "title": "SCA · licences",
+       "detail": "Snyk · dependency review",
+       "kind": "guard"
+      },
+      {
+       "icon": "checkov.png",
+       "title": "IaC",
+       "detail": "Checkov · Trivy config",
+       "kind": "guard"
+      },
+      {
+       "icon": "kyverno.png",
+       "title": "K8s manifests",
+       "detail": "Kyverno CLI",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-githubactions.svg",
+       "title": "Workflow security",
+       "detail": "zizmor · SHA pinning",
+       "kind": "guard"
+      },
+      {
+       "icon": "lu-user-check.svg",
+       "title": "Review",
+       "detail": "CODEOWNERS · signed commits",
+       "kind": "approve"
+      }
+     ]
+    },
+    {
+     "title": "Trusted artefact path",
+     "note": "nothing unscanned leaves the runner; prod receives the same digest",
+     "color": "#2563eb",
+     "bg": "#f8fafc",
+     "chain": [
+      {
+       "icon": "si-github.svg",
+       "label": "Merge to main\nrulesets passed"
+      },
+      {
+       "icon": "si-jfrog.svg",
+       "label": "Resolve deps\nArtifactory curation"
+      },
+      {
+       "icon": "si-docker.svg",
+       "label": "Build image\nminimal base"
+      },
+      {
+       "icon": "si-trivy.svg",
+       "label": "Scan before push\nTrivy · Snyk"
+      },
+      {
+       "icon": "lu-file-signature.svg",
+       "label": "SBOM + sign\ncosign · SLSA"
+      },
+      {
+       "icon": "az-container-registries.png",
+       "label": "Registry\n@sha256 digest"
+      },
+      {
+       "icon": "argocd.png",
+       "label": "GitOps\ndigest in Git"
+      },
+      {
+       "icon": "kyverno.png",
+       "label": "Admission\nverify signature"
+      },
+      {
+       "icon": "az-kubernetes-services.png",
+       "label": "AKS\nrestricted pods"
+      }
+     ]
+    },
+    {
+     "title": "Release and runtime",
+     "color": "#dc2626",
+     "bg": "#fef2f2",
+     "cols": 7,
+     "cards": [
+      {
+       "icon": "lu-ticket.svg",
+       "title": "Change record",
+       "detail": "ServiceNow DevOps",
+       "kind": "approve"
+      },
+      {
+       "icon": "lu-gavel.svg",
+       "title": "Re-verify",
+       "detail": "signature · fresh CVE scan",
+       "kind": "guard"
+      },
+      {
+       "icon": "zap.png",
+       "title": "DAST",
+       "detail": "ZAP / Burp",
+       "kind": "guard"
+      },
+      {
+       "icon": "si-argo.svg",
+       "title": "Canary analysis",
+       "detail": "SLO-based rollback",
+       "kind": "auto"
+      },
+      {
+       "icon": "saas-crowdstrike.png",
+       "title": "Falcon + Falco",
+       "detail": "runtime threats",
+       "kind": "detect"
+      },
+      {
+       "icon": "az-defender.png",
+       "title": "Defender for Cloud",
+       "detail": "posture · CVEs",
+       "kind": "detect"
+      },
+      {
+       "icon": "az-sentinel.png",
+       "title": "SIEM + SOAR",
+       "detail": "correlate · contain",
+       "kind": "detect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "layers",
+   "name": "dp-landing-zone",
+   "title": "Azure landing zone — Management groups / Azure Landing Zones",
+   "subtitle": "Management groups + Azure Landing Zones (Azure Verified Modules, ALZ policy set) · guardrails at the top, vending for every new subscription",
+   "bands": [
+    {
+     "title": "Structure",
+     "note": "Platform (Management, Connectivity, Identity), Landing zones (Corp, Online), Sandbox, Decommissioned",
+     "color": "#334155",
+     "bg": "#f8fafc",
+     "cols": 4,
+     "cards": [
+      {
+       "icon": "az-management-groups.png",
+       "title": "<org> root MG",
+       "detail": "ALZ policies assigned"
+      },
+      {
+       "icon": "az-log-analytics-workspaces.png",
+       "title": "Management",
+       "detail": "Log Analytics · Sentinel · Defender"
+      },
+      {
+       "icon": "az-virtual-wans.png",
+       "title": "Connectivity",
+       "detail": "hub / vWAN · Azure Firewall · Private DNS"
+      },
+      {
+       "icon": "az-entra.png",
+       "title": "Identity",
+       "detail": "identity tooling · PIM"
+      },
+      {
+       "icon": "az-kubernetes-services.png",
+       "title": "Platform subs",
+       "detail": "AKS nonprod / prod · Argo CD"
+      },
+      {
+       "icon": "lu-boxes.svg",
+       "title": "Landing zones",
+       "detail": "Corp / Online subs (lz-vending)"
+      },
+      {
+       "icon": "lu-flask-conical.svg",
+       "title": "Sandbox",
+       "detail": "budget-capped, auto-expiry"
+      },
+      {
+       "icon": "lu-archive.svg",
+       "title": "Decommissioned",
+       "detail": "deny-all"
+      }
+     ]
+    },
+    {
+     "title": "Guardrails applied to every subscription",
+     "color": "#dc2626",
+     "bg": "#fef2f2",
+     "cols": 6,
+     "cards": [
+      {
+       "icon": "az-policy.png",
+       "title": "Preventive",
+       "detail": "Azure Policy",
+       "kind": "guard"
+      },
+      {
+       "icon": "az-log-analytics-workspaces.png",
+       "title": "Audit logging",
+       "detail": "cannot be disabled",
+       "kind": "guard"
+      },
+      {
+       "icon": "az-defender.png",
+       "title": "Threat detection",
+       "detail": "auto-enrolled",
+       "kind": "detect"
+      },
+      {
+       "icon": "az-virtual-wans.png",
+       "title": "Network attach",
+       "detail": "hub · no public IPs",
+       "kind": "guard"
+      },
+      {
+       "icon": "az-cost-management-and-billing.png",
+       "title": "Budget + tags",
+       "detail": "cost-center · app-id",
+       "kind": "auto"
+      },
+      {
+       "icon": "az-entra.png",
+       "title": "Access",
+       "detail": "SSO groups · JIT admin",
+       "kind": "approve"
+      }
+     ]
+    },
+    {
+     "title": "Vending flow",
+     "color": "#0f766e",
+     "bg": "#f0fdfa",
+     "chain": [
+      {
+       "icon": "si-backstage.svg",
+       "label": "Request in portal\nproduct · env · budget"
+      },
+      {
+       "icon": "si-github.svg",
+       "label": "PR to vending repo\nreviewed"
+      },
+      {
+       "icon": "si-terraform.svg",
+       "label": "Terraform apply\nlz-vending"
+      },
+      {
+       "icon": "az-management-groups.png",
+       "label": "New subscription\nin the right scope"
+      },
+      {
+       "icon": "lu-shield-check.svg",
+       "label": "Baseline applied\nlogs · detection · network"
+      },
+      {
+       "icon": "lu-ticket.svg",
+       "label": "CMDB + owner\nServiceNow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "swimlane",
+   "name": "dp-flow-change-release",
+   "lanes": [
+    "dev",
+    "git",
+    "ci",
+    "itsm",
+    "appr",
+    "k8s",
+    "ops"
+   ],
+   "title": "Change and release to production (ServiceNow DevOps Change)",
+   "subtitle": "Same digest promoted · change created and evidenced automatically · standard changes pre-approved, normal changes via CAB",
+   "steps": [
+    {
+     "lane": "dev",
+     "icon": "lu-git-pull-request.svg",
+     "title": "Release PR",
+     "detail": "promote digest to prod",
+     "kind": "self"
+    },
+    {
+     "lane": "ci",
+     "icon": "lu-gavel.svg",
+     "title": "Re-verify",
+     "detail": "signature · provenance · CVE",
+     "kind": "guard"
+    },
+    {
+     "lane": "ci",
+     "icon": "zap.png",
+     "title": "DAST status",
+     "detail": "latest run passed",
+     "kind": "guard"
+    },
+    {
+     "lane": "itsm",
+     "icon": "lu-ticket.svg",
+     "title": "Create change",
+     "detail": "evidence attached",
+     "kind": "auto"
+    },
+    {
+     "lane": "itsm",
+     "icon": "lu-list-checks.svg",
+     "title": "Change policy",
+     "detail": "standard vs normal",
+     "kind": "auto"
+    },
+    {
+     "lane": "appr",
+     "icon": "lu-user-check.svg",
+     "title": "Approve",
+     "detail": "owner / CAB",
+     "kind": "approve"
+    },
+    {
+     "lane": "git",
+     "icon": "lu-circle-check.svg",
+     "title": "Merge",
+     "detail": "inside window",
+     "kind": "auto"
+    },
+    {
+     "lane": "k8s",
+     "icon": "si-argo.svg",
+     "title": "Canary rollout",
+     "detail": "SLO analysis",
+     "kind": "auto"
+    },
+    {
+     "lane": "ops",
+     "icon": "si-datadog.svg",
+     "title": "Verify SLOs",
+     "detail": "auto-rollback if breach",
+     "kind": "guard"
+    },
+    {
+     "lane": "itsm",
+     "icon": "lu-archive.svg",
+     "title": "Close change",
+     "detail": "CMDB updated",
+     "kind": "auto"
+    }
+   ]
+  },
+  {
+   "kind": "swimlane",
+   "name": "dp-flow-infrastructure-change",
+   "lanes": [
+    "dev",
+    "git",
+    "tf",
+    "sec",
+    "appr",
+    "cloud"
+   ],
+   "title": "Infrastructure change with Terraform (policy as code)",
+   "subtitle": "Modules from the private registry · plan, cost and policy on the PR · two-person rule for prod · drift detection",
+   "steps": [
+    {
+     "lane": "dev",
+     "icon": "si-terraform.svg",
+     "title": "Change module use",
+     "detail": "registry module vX",
+     "kind": "self"
+    },
+    {
+     "lane": "git",
+     "icon": "lu-git-pull-request.svg",
+     "title": "Open PR",
+     "detail": "CODEOWNERS",
+     "kind": "auto"
+    },
+    {
+     "lane": "tf",
+     "icon": "si-terraform.svg",
+     "title": "Speculative plan",
+     "detail": "+ cost estimate",
+     "kind": "auto"
+    },
+    {
+     "lane": "sec",
+     "icon": "opa.png",
+     "title": "Sentinel / OPA",
+     "detail": "tags · encryption · network",
+     "kind": "guard"
+    },
+    {
+     "lane": "sec",
+     "icon": "checkov.png",
+     "title": "Run tasks",
+     "detail": "Checkov · Wiz IaC",
+     "kind": "guard"
+    },
+    {
+     "lane": "appr",
+     "icon": "lu-user-check.svg",
+     "title": "Approve",
+     "detail": "prod: 2 people",
+     "kind": "approve"
+    },
+    {
+     "lane": "tf",
+     "icon": "si-terraform.svg",
+     "title": "Apply",
+     "detail": "dynamic credentials",
+     "kind": "auto"
+    },
+    {
+     "lane": "cloud",
+     "icon": "az-policy.png",
+     "title": "Cloud guardrails",
+     "detail": "Azure Policy",
+     "kind": "guard"
+    },
+    {
+     "lane": "tf",
+     "icon": "lu-refresh-ccw.svg",
+     "title": "Drift detection",
+     "detail": "daily",
+     "kind": "detect"
+    }
+   ]
+  },
+  {
+   "kind": "swimlane",
+   "name": "dp-flow-vulnerability-management",
+   "lanes": [
+    "sec",
+    "itsm",
+    "dev",
+    "ci",
+    "k8s",
+    "appr"
+   ],
+   "title": "Vulnerability management (detect → prioritise → fix → verify)",
+   "subtitle": "One process for all scanners · risk-based priority (CVSS + EPSS + KEV + exposure) · SLAs 7 / 30 / 90 days · time-bound exceptions",
+   "steps": [
+    {
+     "lane": "sec",
+     "icon": "lu-radar.svg",
+     "title": "Detect",
+     "detail": "Wiz · Defender for Cloud · Snyk",
+     "kind": "detect"
+    },
+    {
+     "lane": "sec",
+     "icon": "lu-scan-search.svg",
+     "title": "De-dup + enrich",
+     "detail": "owner from catalog",
+     "kind": "auto"
+    },
+    {
+     "lane": "sec",
+     "icon": "lu-gauge.svg",
+     "title": "Prioritise",
+     "detail": "EPSS · KEV · exposure",
+     "kind": "auto"
+    },
+    {
+     "lane": "itsm",
+     "icon": "lu-ticket.svg",
+     "title": "VR ticket",
+     "detail": "SLA clock starts",
+     "kind": "auto"
+    },
+    {
+     "lane": "dev",
+     "icon": "lu-code.svg",
+     "title": "Fix",
+     "detail": "Renovate PR / code",
+     "kind": "self"
+    },
+    {
+     "lane": "ci",
+     "icon": "si-githubactions.svg",
+     "title": "Pipeline gates",
+     "detail": "rebuild · rescan",
+     "kind": "guard"
+    },
+    {
+     "lane": "k8s",
+     "icon": "argocd.png",
+     "title": "Deploy fix",
+     "detail": "GitOps",
+     "kind": "auto"
+    },
+    {
+     "lane": "sec",
+     "icon": "lu-circle-check.svg",
+     "title": "Verify closed",
+     "detail": "running version fixed",
+     "kind": "detect"
+    },
+    {
+     "lane": "appr",
+     "icon": "lu-scale.svg",
+     "title": "Exception?",
+     "detail": "risk acceptance ≤ 90 d",
+     "kind": "approve"
+    }
+   ]
+  },
+  {
+   "kind": "swimlane",
+   "name": "dp-flow-incident",
+   "lanes": [
+    "ops",
+    "itsm",
+    "dev",
+    "sec",
+    "k8s"
+   ],
+   "title": "Incident response (detect → mitigate → learn)",
+   "subtitle": "SLO burn-rate or security alert → PagerDuty → incident commander → mitigate (rollback / failover / contain) → post-incident review",
+   "steps": [
+    {
+     "lane": "ops",
+     "icon": "si-datadog.svg",
+     "title": "Alert",
+     "detail": "SLO burn rate",
+     "kind": "detect"
+    },
+    {
+     "lane": "ops",
+     "icon": "si-pagerduty.svg",
+     "title": "Page on-call",
+     "detail": "escalation policy",
+     "kind": "auto"
+    },
+    {
+     "lane": "itsm",
+     "icon": "lu-ticket.svg",
+     "title": "Incident record",
+     "detail": "major incident?",
+     "kind": "auto"
+    },
+    {
+     "lane": "dev",
+     "icon": "lu-life-buoy.svg",
+     "title": "Triage",
+     "detail": "dashboards · traces · logs",
+     "kind": "self"
+    },
+    {
+     "lane": "k8s",
+     "icon": "si-argo.svg",
+     "title": "Mitigate",
+     "detail": "rollback · scale · failover",
+     "kind": "auto"
+    },
+    {
+     "lane": "sec",
+     "icon": "az-sentinel.png",
+     "title": "If security",
+     "detail": "SOAR contain",
+     "kind": "guard"
+    },
+    {
+     "lane": "ops",
+     "icon": "lu-circle-check.svg",
+     "title": "Resolve",
+     "detail": "status page",
+     "kind": "self"
+    },
+    {
+     "lane": "dev",
+     "icon": "si-jira.svg",
+     "title": "Post-incident",
+     "detail": "actions in Jira",
+     "kind": "self"
+    }
+   ]
+  }
+ ]
+}
