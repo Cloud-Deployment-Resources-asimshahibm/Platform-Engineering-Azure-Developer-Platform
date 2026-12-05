@@ -1,0 +1,4 @@
+# Trivy exceptions for the POC — each has a reason and an expiry; production removes them.
+# Key Vault firewall: the POC cluster reaches Key Vault over its public endpoint (AKS egress IP is dynamic).
+# Production: private endpoint + default action Deny (runbook RB-09).
+AZU-0013 exp:2027-06-30

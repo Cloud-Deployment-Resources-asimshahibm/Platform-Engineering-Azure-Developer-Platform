@@ -1,0 +1,5 @@
+apiVersion: v2
+name: app-of-apps
+description: POC platform — one Argo CD Application per component (rendered by the root app created by Terraform)
+type: application
+version: 0.1.0

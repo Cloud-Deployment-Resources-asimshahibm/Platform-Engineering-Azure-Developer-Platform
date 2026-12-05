@@ -1,10 +1,10 @@
-# Platform Engineering — Azure Developer Platform
+# Cloud DevOps & Platform Engineering Series: Design and Implementation of Enterprise "Developer Platform" and "Self-Service Portal" on AWS and Azure Platforms
+
+## Part 3 of 4 — Enterprise Developer Platform on Azure: design, production runbooks and a deployment-ready POC
 
 **An enterprise Internal Developer Platform (IDP) on Microsoft Azure, designed for production at Fortune 500 scale.**
-Part of the *Platform Engineering* series:
-[Azure Developer Platform](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-Azure-Developer-Platform) ·
-[Azure Self-Service Portal](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-Azure-Self-Service-Portal) ·
-[AWS Developer Platform](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-AWS-Developer-Platform)
+
+**Series:** [1. AWS Developer Platform](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-AWS-Developer-Platform) · [2. AWS Self-Service Portal](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-AWS-Self-Service-Portal) · [3. Azure Developer Platform](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-Azure-Developer-Platform) · [4. Azure Self-Service Portal](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-Azure-Self-Service-Portal)
 
 ---
 
@@ -178,7 +178,26 @@ Run in order; each runbook has prerequisites, numbered steps with commands, veri
 | [RB-14](runbooks/RB-14-backup-dr.md) | Backup and disaster recovery | 5 Scale |
 | [RB-15](runbooks/RB-15-production-readiness-go-live.md) | Production readiness review and go-live | 6 GA |
 
-## 5. Documents
+## 5. POC implementation (deployment-ready)
+
+A working, cost-bounded proof of concept of this design lives in **[poc/](poc/README.md)** — one command builds it in a sandbox Azure subscription:
+
+| Layer | What the POC deploys |
+|---|---|
+| Terraform | VNet + NSG, AKS (Cilium, Entra RBAC, workload identity, node auto-provisioning), ACR, GitHub OIDC identity, Key Vault, Log Analytics |
+| GitOps (Argo CD app-of-apps) | Envoy Gateway (Gateway API), Kyverno policies, External Secrets, kube-prometheus-stack, tenant namespaces, sample-api |
+| CI (GitHub Actions) | gitleaks → tests → bandit → pip-audit → hadolint → Trivy config and image (scan before push) → Syft SBOM → cosign keyless signing → GitOps PR |
+| Admission | Kyverno: approved registry only, signed images only, restricted pod security, resource limits |
+
+```bash
+cd poc && make bootstrap && make deploy && make verify   # make destroy when finished
+```
+
+![POC architecture](diagrams/poc-architecture.png)
+
+The companion portal POC runs on top of this cluster: [Azure Self-Service Portal → poc/](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-Azure-Self-Service-Portal/tree/main/poc).
+
+## 6. Documents
 
 | Document | Contents |
 |---|---|
@@ -188,7 +207,7 @@ Run in order; each runbook has prerequisites, numbered steps with commands, veri
 | [docs/04-DEVSECOPS-AND-VULNERABILITY-MANAGEMENT.md](docs/04-DEVSECOPS-AND-VULNERABILITY-MANAGEMENT.md) | Security controls per stage, gates, vulnerability SLAs, exceptions, compliance mapping |
 | [diagrams/](diagrams/) | Architecture, SDLC stages, DevSecOps pipeline, landing zone, and four process swimlanes |
 
-## 6. Repository layout
+## 7. Repository layout
 
 ```text
 README.md                     overview → summary → workflows → runbooks
@@ -199,7 +218,7 @@ diagrams/                     PNG diagrams
 docs/diagrams/                diagram generator (spec.json + icons)
 ```
 
-## 7. Sources
+## 8. Sources
 
 Adoption facts: see [docs/02-ENTERPRISE-TOOLCHAIN.md](docs/02-ENTERPRISE-TOOLCHAIN.md#adoption-facts). Platform-engineering trend:
 Gartner expects 80 % of large software engineering organisations to have platform teams by 2026

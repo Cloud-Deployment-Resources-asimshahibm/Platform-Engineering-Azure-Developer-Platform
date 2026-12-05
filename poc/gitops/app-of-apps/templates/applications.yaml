@@ -1,0 +1,62 @@
+{{- $root := . }}
+{{- range $name, $app := .Values.apps }}
+{{- if ne (toString $app.enabled) "false" }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ $name }}
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ $app.wave | default 0 | quote }}
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  {{- if $app.chart }}
+  source:
+    repoURL: {{ $app.chart.repoURL }}
+    chart: {{ $app.chart.name }}
+    targetRevision: {{ $app.chart.version | quote }}
+    helm:
+      releaseName: {{ $name }}
+      {{- $vals := dict }}
+      {{- if $app.values }}{{- $vals = merge $vals (deepCopy $app.values) }}{{- end }}
+      {{- if $app.cloudValues }}{{- $vals = merge $vals (tpl $app.cloudValues $root | fromYaml) }}{{- end }}
+      {{- if $vals }}
+      valuesObject:
+        {{- toYaml $vals | nindent 8 }}
+      {{- end }}
+  {{- else }}
+  source:
+    repoURL: {{ $root.Values.cloud.repoURL }}
+    targetRevision: {{ $root.Values.cloud.revision }}
+    path: {{ $app.path }}
+    {{- if $app.directory }}
+    directory:
+      {{- toYaml $app.directory | nindent 6 }}
+    {{- end }}
+    {{- if $app.passCloud }}
+    helm:
+      valuesObject:
+        cloud:
+          {{- toYaml $root.Values.cloud | nindent 10 }}
+    {{- end }}
+  {{- end }}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ $app.namespace }}
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      limit: 5
+      backoff: { duration: 15s, factor: 2, maxDuration: 3m }
+    syncOptions:
+      - CreateNamespace=true
+      {{- range $app.syncOptions }}
+      - {{ . }}
+      {{- end }}
+{{- end }}
+{{- end }}

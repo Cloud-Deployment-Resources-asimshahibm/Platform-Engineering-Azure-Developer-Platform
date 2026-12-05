@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sample-api
+  labels:
+    platform.io/policy: enforced
+    platform.io/expose: "true"
+    pod-security.kubernetes.io/enforce: restricted

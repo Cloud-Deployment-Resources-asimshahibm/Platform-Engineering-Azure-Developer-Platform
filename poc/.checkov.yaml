@@ -1,0 +1,22 @@
+# Checkov configuration for the POC. Each skip is a deliberate POC trade-off, documented here.
+skip-check:
+  - CKV_TF_1        # modules pinned by registry version (not commit hash) — acceptable for registry modules
+  - CKV_AWS_39      # EKS public endpoint: enabled for the POC operator, restricted to api_allowed_cidrs
+  - CKV_AWS_38      # same as above (CIDR restriction is a variable)
+  - CKV_AZURE_115   # AKS private cluster: public API with authorized IP ranges in the POC
+  - CKV_AZURE_6     # same as above
+  - CKV_AZURE_117   # AKS disk encryption set: platform-managed keys in the POC
+  - CKV_AZURE_226   # ephemeral OS disks not used on the POC VM size
+  - CKV_AZURE_168   # max pods: default 250 with overlay networking
+  - CKV_AZURE_139   # ACR public network access: POC (private endpoint in production)
+  - CKV_AZURE_109   # Key Vault firewall: POC (private endpoint in production)
+  - CKV_AZURE_189   # same as above
+  - CKV_AZURE_233   # ACR zone redundancy needs Premium (production)
+  - CKV_AZURE_237   # ACR dedicated data endpoints need Premium (production)
+  - CKV_AZURE_165   # ACR geo-replication needs Premium (production)
+  - CKV_AZURE_166   # ACR quarantine needs Premium (production)
+  - CKV_AZURE_164   # ACR content trust (Notary v1) — replaced by cosign + Kyverno
+  - CKV_AZURE_167   # ACR retention policy needs Premium (production)
+  - CKV2_AZURE_32   # ACR private endpoint (production)
+  - CKV_AZURE_227   # host encryption needs the EncryptionAtHost feature registered on the subscription (enable in production)
+  - CKV_AZURE_172   # Secrets Store CSI rotation: the POC uses External Secrets Operator, not the CSI driver

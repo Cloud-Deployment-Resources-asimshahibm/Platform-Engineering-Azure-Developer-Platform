@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: {{ required "repoURL is required" .Values.repoURL }}
+    targetRevision: {{ .Values.revision }}
+    path: poc/gitops/app-of-apps
+    helm:
+      valuesObject:
+        cloud:
+          {{- toYaml (merge (dict "repoURL" .Values.repoURL "revision" .Values.revision) .Values.cloud) | nindent 10 }}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }

@@ -1,0 +1,10 @@
+subscription_id    = "00000000-0000-0000-0000-000000000000"
+location           = "eastus2"
+name               = "plat-poc"
+kubernetes_version = "1.35"
+
+# Your office / VPN egress IP(s). Find yours with: curl -s https://ifconfig.me
+api_authorized_ip_ranges = ["203.0.113.10/32"]
+
+# Entra group(s) for cluster administrators
+cluster_admin_group_object_ids = []

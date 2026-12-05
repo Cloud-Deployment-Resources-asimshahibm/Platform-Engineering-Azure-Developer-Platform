@@ -1,0 +1,5 @@
+cloud:
+  registry: pocexampleacr.azurecr.io
+  githubOrg: Cloud-Deployment-Resources-asimshahibm
+# Audit first, switch to Enforce once the first signed image is running.
+failureAction: Enforce

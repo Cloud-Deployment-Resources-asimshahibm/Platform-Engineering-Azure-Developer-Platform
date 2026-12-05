@@ -1,0 +1,7 @@
+cloud:
+  provider: azure
+  keyVaultUrl: https://kv-plat-poc-example.vault.azure.net/
+gateway:
+  name: platform
+  listeners:
+    http: true

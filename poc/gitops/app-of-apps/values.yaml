@@ -1,0 +1,73 @@
+# Cloud facts are injected by Terraform (terraform/charts/root-app → helm.valuesObject).
+# The values below are placeholders used only when rendering the chart locally (CI).
+cloud:
+  provider: azure
+  repoURL: https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-Azure-Developer-Platform.git
+  revision: main
+  registry: pocexampleacr.azurecr.io
+  githubOrg: Cloud-Deployment-Resources-asimshahibm
+  clusterName: plat-poc
+  tenantId: 00000000-0000-0000-0000-000000000000
+  keyVaultUrl: https://kv-plat-poc-example.vault.azure.net/
+  esoClientId: 00000000-0000-0000-0000-000000000001
+apps:
+  envoy-gateway:
+    wave: -20
+    namespace: envoy-gateway-system
+    chart: { repoURL: docker.io/envoyproxy, name: gateway-helm, version: v1.9.4 }   # OCI (registered by Terraform)
+    syncOptions: [ServerSideApply=true]
+  kyverno:
+    wave: -20
+    namespace: kyverno
+    chart: { repoURL: https://kyverno.github.io/kyverno/, name: kyverno, version: 3.9.2 }
+    syncOptions: [ServerSideApply=true]
+    values:
+      admissionController:
+        replicas: 1                     # POC; 3 in production
+  external-secrets:
+    wave: -20
+    namespace: external-secrets
+    chart: { repoURL: https://charts.external-secrets.io, name: external-secrets, version: 2.11.0 }
+    values:
+      installCRDs: true
+    cloudValues: |
+      serviceAccount:
+        name: external-secrets
+        annotations:
+          azure.workload.identity/client-id: {{ .Values.cloud.esoClientId }}
+      podLabels:
+        azure.workload.identity/use: "true"
+  platform-config:
+    wave: -10
+    namespace: gateway
+    path: poc/gitops/charts/platform-config
+    passCloud: true
+  policies:
+    wave: -10
+    namespace: kyverno
+    path: poc/gitops/charts/policies
+    passCloud: true
+  monitoring:
+    wave: 0
+    namespace: monitoring
+    chart: { repoURL: https://prometheus-community.github.io/helm-charts, name: kube-prometheus-stack, version: 88.3.0 }
+    syncOptions: [ServerSideApply=true]
+    values:
+      alertmanager:
+        enabled: false                  # POC; route to PagerDuty in production
+      prometheus:
+        prometheusSpec:
+          retention: 3d
+          serviceMonitorSelectorNilUsesHelmValues: false
+          podMonitorSelectorNilUsesHelmValues: false
+      grafana:
+        defaultDashboardsTimezone: utc
+  tenants:
+    wave: 5
+    namespace: argocd
+    path: poc/gitops/tenants
+    directory: { recurse: true, include: "*.yaml" }
+  sample-api:
+    wave: 10
+    namespace: sample-api
+    path: poc/gitops/apps/sample-api/overlays/poc

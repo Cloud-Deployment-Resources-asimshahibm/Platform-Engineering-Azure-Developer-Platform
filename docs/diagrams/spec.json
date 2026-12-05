@@ -1196,6 +1196,131 @@
      "kind": "self"
     }
    ]
+  },
+  {
+   "kind": "layers",
+   "name": "poc-architecture",
+   "title": "POC — Azure Developer Platform (deployment-ready)",
+   "subtitle": "Terraform builds the foundation · Argo CD installs the platform from Git · signed images only · secrets from Azure Key Vault",
+   "bands": [
+    {
+     "title": "Delivery path (GitHub)",
+     "color": "#2563eb",
+     "bg": "#eff6ff",
+     "chain": [
+      {
+       "icon": "si-github.svg",
+       "label": "PR to sample-app\nrulesets"
+      },
+      {
+       "icon": "lu-search-code.svg",
+       "label": "Gates\ngitleaks · bandit · pip-audit"
+      },
+      {
+       "icon": "si-trivy.svg",
+       "label": "Scan before push\nTrivy"
+      },
+      {
+       "icon": "lu-file-signature.svg",
+       "label": "SBOM + sign\nSyft · cosign"
+      },
+      {
+       "icon": "az-container-registries.png",
+       "label": "ACR\nby digest"
+      },
+      {
+       "icon": "lu-git-pull-request.svg",
+       "label": "GitOps PR\ndigest bump"
+      },
+      {
+       "icon": "argocd.png",
+       "label": "Argo CD\nsync"
+      },
+      {
+       "icon": "kyverno.png",
+       "label": "Kyverno\nverify signature"
+      }
+     ]
+    },
+    {
+     "title": "Terraform",
+     "note": "network · cluster · registry · identities · bootstrap",
+     "color": "#7c3aed",
+     "bg": "#faf5ff",
+     "cols": 6,
+     "cards": [
+      {
+       "icon": "az-virtual-wans.png",
+       "title": "VNet + NSG",
+       "detail": "subnet · NSG"
+      },
+      {
+       "icon": "az-kubernetes-services.png",
+       "title": "AKS",
+       "detail": "Cilium · Entra RBAC · NAP"
+      },
+      {
+       "icon": "az-container-registries.png",
+       "title": "ACR",
+       "detail": "immutable · scanned"
+      },
+      {
+       "icon": "si-githubactions.svg",
+       "title": "GitHub OIDC",
+       "detail": "env poc only · no keys"
+      },
+      {
+       "icon": "az-key-vaults.png",
+       "title": "Azure Key Vault",
+       "detail": "ESO via Workload ID"
+      },
+      {
+       "icon": "argocd.png",
+       "title": "Argo CD + root app",
+       "detail": "cloud facts → GitOps"
+      }
+     ]
+    },
+    {
+     "title": "Platform (Argo CD app-of-apps)",
+     "color": "#0f766e",
+     "bg": "#f0fdfa",
+     "cols": 6,
+     "cards": [
+      {
+       "icon": "lu-network.svg",
+       "title": "Envoy Gateway",
+       "detail": "Gateway API · cloud LB"
+      },
+      {
+       "icon": "kyverno.png",
+       "title": "Kyverno",
+       "detail": "PSS · registry · signatures",
+       "kind": "guard"
+      },
+      {
+       "icon": "external-secrets.png",
+       "title": "External Secrets",
+       "detail": "ClusterSecretStore"
+      },
+      {
+       "icon": "si-prometheus.svg",
+       "title": "Prometheus + Grafana",
+       "detail": "kube-prometheus-stack"
+      },
+      {
+       "icon": "users.png",
+       "title": "Tenants",
+       "detail": "ns · quota · RBAC · netpol"
+      },
+      {
+       "icon": "si-docker.svg",
+       "title": "sample-api",
+       "detail": "hardened · HTTPRoute"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

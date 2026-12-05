@@ -1,0 +1,105 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: pod-security-restricted
+  annotations:
+    policies.kyverno.io/description: Pods in tenant namespaces must meet the Pod Security Standards "restricted" profile.
+spec:
+  background: true
+  rules:
+    - name: restricted
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaceSelector:
+                matchLabels:
+                  platform.io/policy: enforced
+      validate:
+        failureAction: {{ .Values.failureAction }}
+        podSecurity:
+          level: restricted
+          version: latest
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-requests-limits
+spec:
+  background: true
+  rules:
+    - name: requests-and-memory-limit
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaceSelector:
+                matchLabels:
+                  platform.io/policy: enforced
+      validate:
+        failureAction: {{ .Values.failureAction }}
+        message: "CPU/memory requests and a memory limit are required."
+        pattern:
+          spec:
+            containers:
+              - resources:
+                  requests:
+                    cpu: "?*"
+                    memory: "?*"
+                  limits:
+                    memory: "?*"
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: allowed-registry-and-digest
+spec:
+  background: true
+  rules:
+    - name: platform-registry-only
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaceSelector:
+                matchLabels:
+                  platform.io/policy: enforced
+      validate:
+        failureAction: {{ .Values.failureAction }}
+        message: "Images must come from the platform registry {{ .Values.cloud.registry }} and be pinned by digest."
+        pattern:
+          spec:
+            containers:
+              - image: "{{ .Values.cloud.registry }}/*@sha256:*"
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-image-signatures
+  annotations:
+    policies.kyverno.io/description: Only images signed (keyless, cosign) by a GitHub Actions workflow in the organisation are admitted.
+spec:
+  webhookTimeoutSeconds: 30
+  rules:
+    - name: verify-cosign-keyless
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaceSelector:
+                matchLabels:
+                  platform.io/policy: enforced
+      verifyImages:
+        - imageReferences:
+            - "{{ .Values.cloud.registry }}/*"
+          failureAction: {{ .Values.failureAction }}
+          mutateDigest: true
+          verifyDigest: true
+          required: true
+          attestors:
+            - entries:
+                - keyless:
+                    issuer: https://token.actions.githubusercontent.com
+                    subjectRegExp: "^https://github.com/{{ .Values.cloud.githubOrg }}/.+/\\.github/workflows/.+@refs/heads/main$"
+                    rekor:
+                      url: https://rekor.sigstore.dev

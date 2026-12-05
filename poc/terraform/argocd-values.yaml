@@ -1,0 +1,22 @@
+# Argo CD for the POC (non-HA). Production: HA values, SSO via the IdP, ingress through the gateway.
+global:
+  domain: argocd.local
+configs:
+  params:
+    server.insecure: false
+  cm:
+    admin.enabled: true            # POC only: use SSO (OIDC) and disable admin in production
+    exec.enabled: false
+  repositories:
+    envoy-oci:
+      name: envoy
+      type: helm
+      url: docker.io/envoyproxy
+      enableOCI: "true"
+dex:
+  enabled: false
+notifications:
+  enabled: false
+server:
+  service:
+    type: ClusterIP

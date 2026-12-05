@@ -1,0 +1,39 @@
+# Static checks for the POC Terraform on every PR. Apply is run by an operator (see poc/README.md) —
+# in production this becomes HCP Terraform / OIDC apply with environment approval.
+name: poc-terraform
+on:
+  pull_request:
+    paths: ["poc/terraform/**", "poc/gitops/**", ".github/workflows/poc-terraform.yml"]
+  push:
+    branches: [main]
+    paths: ["poc/terraform/**", "poc/gitops/**"]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { persist-credentials: false }
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+      - name: fmt
+        run: terraform -chdir=poc/terraform fmt -check -recursive
+      - name: validate
+        run: |
+          terraform -chdir=poc/terraform init -backend=false -input=false
+          terraform -chdir=poc/terraform validate
+      - name: Checkov (IaC policy)
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12
+        with:
+          directory: poc/terraform
+          framework: terraform
+          soft_fail: false
+          config_file: poc/.checkov.yaml
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
+      - name: Render GitOps charts
+        run: |
+          helm template root poc/gitops/app-of-apps > /tmp/apps.yaml
+          helm template pc poc/gitops/charts/platform-config > /tmp/pc.yaml
+          helm template pol poc/gitops/charts/policies > /tmp/pol.yaml
+          kubectl kustomize poc/gitops/apps/sample-api/overlays/poc > /tmp/app.yaml
+          wc -l /tmp/*.yaml
