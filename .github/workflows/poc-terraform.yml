@@ -2,11 +2,8 @@
 # in production this becomes HCP Terraform / OIDC apply with environment approval.
 name: poc-terraform
 on:
-  pull_request:
-    paths: ["poc/terraform/**", "poc/gitops/**", ".github/workflows/poc-terraform.yml"]
-  push:
-    branches: [main]
-    paths: ["poc/terraform/**", "poc/gitops/**"]
+  # Manual only: run from Actions → Run workflow once the POC cloud account and repo variables exist.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

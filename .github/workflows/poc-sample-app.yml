@@ -2,11 +2,7 @@
 # Actions are pinned by commit SHA (tag in the comment); Renovate keeps them current.
 name: poc-sample-app
 on:
-  pull_request:
-    paths: ["poc/sample-app/**", ".github/workflows/poc-sample-app.yml"]
-  push:
-    branches: [main]
-    paths: ["poc/sample-app/**", ".github/workflows/poc-sample-app.yml"]
+  # Manual only: run from Actions → Run workflow once the POC cloud account and repo variables exist.
   workflow_dispatch:
 permissions:
   contents: read
