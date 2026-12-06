@@ -19,13 +19,12 @@ jobs:
         run: |
           terraform -chdir=poc/terraform init -backend=false -input=false
           terraform -chdir=poc/terraform validate
-      - name: Checkov (IaC policy)
-        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12
-        with:
-          directory: poc/terraform
-          framework: terraform
-          soft_fail: false
-          config_file: poc/.checkov.yaml
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: { python-version: "3.12" }
+      - name: Checkov (IaC policy, pinned version)
+        run: |
+          pip install --quiet "checkov==3.4.14"
+          checkov --directory poc/terraform --framework terraform --config-file poc/.checkov.yaml --quiet --compact
       - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
       - name: Render GitOps charts
         run: |
